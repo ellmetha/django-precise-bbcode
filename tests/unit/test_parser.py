@@ -254,3 +254,21 @@ class TestParser(object):
         dst = '<div style="text-align:center;">ƒünk¥ 你好 • §tüƒƒ 你好</div>'
         # Run & check
         assert self.parser.render(src) == dst
+
+    def test_text_placeholder_matches_punctuation_only_content(self):
+        # Setup
+        cases = (
+            ('[b]-[/b]', '<strong>-</strong>'),
+            ('[b]--[/b]', '<strong>--</strong>'),
+            ('[b]!!![/b]', '<strong>!!!</strong>'),
+        )
+        # Run & check
+        for src, dst in cases:
+            assert self.parser.render(src) == dst
+
+    def test_text_placeholder_matches_symbols(self):
+        # Setup
+        src = '[center]🎈[/center]'
+        dst = '<div style="text-align:center;">🎈</div>'
+        # Run & check
+        assert self.parser.render(src) == dst
